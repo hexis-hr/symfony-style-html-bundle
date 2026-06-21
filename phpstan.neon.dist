@@ -1,0 +1,9 @@
+parameters:
+    # Level 5 (not 6): the HtmlStyle overrides intentionally leave parameter types
+    # off so the signatures stay contravariant-compatible with SymfonyStyle across
+    # Symfony 5.4 (untyped params) through 8. Level 6 would flag those as "missing
+    # type" even though adding native types would break 5.4 compatibility.
+    level: 5
+    paths:
+        - src
+    treatPhpDocTypesAsCertain: false

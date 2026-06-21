@@ -1,0 +1,326 @@
+/*
+ * Hexis SymfonyStyle HTML - default theme.
+ *
+ * An optional, self-contained styling layer for the stable class names emitted
+ * by HtmlStyle. Works standalone (no Bootstrap required); when Bootstrap is
+ * present it layers on top of the alert/table classes. All tokens and rules are
+ * scoped to .console so nothing leaks into the host page.
+ */
+
+.console {
+    --console-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --console-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+
+    --console-surface: #fbfbfd;
+    --console-surface-raised: #ffffff;
+    --console-ink: #1c2030;
+    --console-ink-soft: #545a73;
+    --console-border: #e3e6ef;
+    --console-accent: #4f46e5;
+
+    --console-success: #1f9d57;
+    --console-success-bg: #e8f8ee;
+    --console-danger: #d12d3a;
+    --console-danger-bg: #fdeaec;
+    --console-warning: #b7791f;
+    --console-warning-bg: #fdf4e3;
+    --console-info: #2563c9;
+    --console-info-bg: #e9f1fd;
+
+    --console-radius: 10px;
+    --console-gap: clamp(0.75rem, 0.6rem + 0.6vw, 1.15rem);
+
+    box-sizing: border-box;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    font-family: var(--console-font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--console-ink);
+    background: var(--console-surface);
+    -webkit-font-smoothing: antialiased;
+}
+
+.console *,
+.console *::before,
+.console *::after {
+    box-sizing: border-box;
+}
+
+/* Headings ---------------------------------------------------------------- */
+
+.console-title {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 var(--console-gap);
+    padding-bottom: 0.4em;
+    border-bottom: 3px solid var(--console-accent);
+}
+
+.console-section {
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: calc(var(--console-gap) * 1.4) 0 var(--console-gap);
+    padding-left: 0.6em;
+    border-left: 4px solid var(--console-accent);
+    color: var(--console-ink);
+}
+
+/* Text + lines ------------------------------------------------------------ */
+
+.console-text {
+    margin: 0 0 0.6em;
+    color: var(--console-ink-soft);
+}
+
+.console-line {
+    font-family: var(--console-font-mono);
+    font-size: 0.92em;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0.1em 0;
+}
+
+.console-listing {
+    margin: 0 0 var(--console-gap);
+    padding-left: 1.4em;
+}
+
+.console-listing li {
+    margin: 0.25em 0;
+}
+
+/* Blocks (success / error / warning / note / info / caution / comment) ----- */
+
+.console-block {
+    position: relative;
+    margin: var(--console-gap) 0;
+    padding: 0.85em 1.1em;
+    border: 1px solid var(--console-border);
+    border-left-width: 4px;
+    border-radius: var(--console-radius);
+    background: var(--console-surface-raised);
+    color: var(--console-ink);
+}
+
+.console-block__label {
+    display: inline-block;
+    margin-right: 0.6em;
+    padding: 0.05em 0.55em;
+    border-radius: 999px;
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--console-ink-soft);
+    vertical-align: 0.12em;
+}
+
+.console-block--success { border-left-color: var(--console-success); background: var(--console-success-bg); }
+.console-block--success .console-block__label { background: var(--console-success); }
+
+.console-block--error,
+.console-block--caution { border-left-color: var(--console-danger); background: var(--console-danger-bg); }
+.console-block--error .console-block__label,
+.console-block--caution .console-block__label { background: var(--console-danger); }
+
+.console-block--warning { border-left-color: var(--console-warning); background: var(--console-warning-bg); }
+.console-block--warning .console-block__label { background: var(--console-warning); }
+
+.console-block--info,
+.console-block--note { border-left-color: var(--console-info); background: var(--console-info-bg); }
+.console-block--info .console-block__label,
+.console-block--note .console-block__label { background: var(--console-info); }
+
+.console-block--comment {
+    border-left-color: var(--console-ink-soft);
+    background: var(--console-surface-raised);
+    color: var(--console-ink-soft);
+    font-style: italic;
+}
+
+/* Tables ------------------------------------------------------------------ */
+
+.console-table {
+    width: 100%;
+    margin: var(--console-gap) 0;
+    border-collapse: collapse;
+    background: var(--console-surface-raised);
+    border: 1px solid var(--console-border);
+    border-radius: var(--console-radius);
+    overflow: hidden;
+    font-size: 0.92em;
+}
+
+.console-table th,
+.console-table td {
+    padding: 0.55em 0.85em;
+    text-align: left;
+    border-bottom: 1px solid var(--console-border);
+    vertical-align: top;
+}
+
+.console-table thead th {
+    background: #f1f2f8;
+    font-weight: 650;
+    color: var(--console-ink);
+    border-bottom: 2px solid var(--console-border);
+}
+
+.console-table tbody tr:last-child td { border-bottom: 0; }
+.console-table tbody tr:hover { background: #f6f7fb; }
+
+.console-table--horizontal th {
+    background: #f1f2f8;
+    width: 1%;
+    white-space: nowrap;
+}
+
+.console-table__separator td { padding: 0; }
+
+.console-separator {
+    border: 0;
+    border-top: 1px dashed var(--console-border);
+    margin: 0.4em 0;
+}
+
+/* Definition list --------------------------------------------------------- */
+
+.console-definition-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.3em 1.1em;
+    margin: var(--console-gap) 0;
+    padding: 0.85em 1.1em;
+    border: 1px solid var(--console-border);
+    border-radius: var(--console-radius);
+    background: var(--console-surface-raised);
+}
+
+.console-definition-list dt { font-weight: 600; color: var(--console-ink-soft); }
+.console-definition-list dd { margin: 0; }
+.console-definition-list__title {
+    grid-column: 1 / -1;
+    font-weight: 700;
+    color: var(--console-ink);
+}
+
+/* Progress ---------------------------------------------------------------- */
+
+.console-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin: var(--console-gap) 0;
+    font-family: var(--console-font-mono);
+    font-size: 0.85em;
+    color: var(--console-ink-soft);
+}
+
+.console-progress {
+    inline-size: min(360px, 60%);
+    block-size: 0.7em;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background: var(--console-border);
+    overflow: hidden;
+}
+
+.console-progress::-webkit-progress-bar { background: var(--console-border); border-radius: 999px; }
+.console-progress::-webkit-progress-value { background: var(--console-accent); border-radius: 999px; }
+.console-progress::-moz-progress-bar { background: var(--console-accent); border-radius: 999px; }
+
+/* Questions --------------------------------------------------------------- */
+
+.console-question {
+    margin: var(--console-gap) 0;
+    padding: 0.75em 1.1em;
+    border: 1px dashed var(--console-accent);
+    border-radius: var(--console-radius);
+    background: #f5f5ff;
+}
+
+.console-question__label { font-weight: 600; }
+.console-question__default { color: var(--console-ink-soft); font-family: var(--console-font-mono); font-size: 0.9em; }
+.console-question__choices { margin: 0.4em 0 0; padding-left: 1.4em; }
+
+/* Links ------------------------------------------------------------------- */
+
+.console a { color: var(--console-accent); text-underline-offset: 0.15em; }
+
+/* ANSI capture fallback --------------------------------------------------- */
+
+.console--ansi {
+    font-family: var(--console-font-mono);
+    font-size: 0.88em;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 1.1em 1.3em;
+    border-radius: var(--console-radius);
+    background: #0f1320;
+    color: #e6e8f0;
+    overflow-x: auto;
+}
+
+/* Inline colour + option classes (shared by formatter and ANSI converter) -- */
+
+.console-fg-black   { color: #2b2f3a; }
+.console-fg-red     { color: #d12d3a; }
+.console-fg-green   { color: #1f9d57; }
+.console-fg-yellow  { color: #b7791f; }
+.console-fg-blue    { color: #2563c9; }
+.console-fg-magenta { color: #b5179e; }
+.console-fg-cyan    { color: #0e8fa3; }
+.console-fg-white   { color: #f4f5fa; }
+.console-fg-gray,
+.console-fg-bright-black { color: #8a90a6; }
+.console-fg-bright-red     { color: #ef5350; }
+.console-fg-bright-green   { color: #34c97b; }
+.console-fg-bright-yellow  { color: #e0a93b; }
+.console-fg-bright-blue    { color: #4f8bef; }
+.console-fg-bright-magenta { color: #e040c8; }
+.console-fg-bright-cyan    { color: #2bb6cc; }
+.console-fg-bright-white   { color: #ffffff; }
+
+.console-bg-black   { background-color: #2b2f3a; color: #fff; }
+.console-bg-red     { background-color: #d12d3a; color: #fff; }
+.console-bg-green   { background-color: #1f9d57; color: #fff; }
+.console-bg-yellow  { background-color: #f1c453; color: #1c2030; }
+.console-bg-blue    { background-color: #2563c9; color: #fff; }
+.console-bg-magenta { background-color: #b5179e; color: #fff; }
+.console-bg-cyan    { background-color: #0e8fa3; color: #fff; }
+.console-bg-white   { background-color: #f4f5fa; color: #1c2030; }
+
+.console-opt-bold      { font-weight: 700; }
+.console-opt-underline { text-decoration: underline; text-underline-offset: 0.15em; }
+.console-opt-italic    { font-style: italic; }
+.console-opt-reverse   { filter: invert(1); }
+
+/* Dark colour scheme ------------------------------------------------------ */
+
+@media (prefers-color-scheme: dark) {
+    .console {
+        --console-surface: #11141d;
+        --console-surface-raised: #181c28;
+        --console-ink: #e7e9f3;
+        --console-ink-soft: #a2a8c0;
+        --console-border: #2a3042;
+        --console-accent: #8b8cf9;
+        --console-success-bg: #11241a;
+        --console-danger-bg: #2a1418;
+        --console-warning-bg: #29200f;
+        --console-info-bg: #121f33;
+    }
+
+    .console-table thead th,
+    .console-table--horizontal th { background: #1f2433; }
+    .console-table tbody tr:hover { background: #1c2130; }
+    .console-question { background: #1a1b2e; }
+}
